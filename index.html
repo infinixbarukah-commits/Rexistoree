@@ -1,157 +1,54 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rexi Store</title>
-  <meta name="description" content="Rexi Store - Toko online sederhana dengan keranjang, checkout, dan pilihan metode pembayaran."/>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50 text-gray-900">
-  <!-- Navbar -->
-  <nav class="bg-white/90 backdrop-blur shadow-md fixed w-full z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
-      <a href="#" class="flex items-center gap-2">
-        <span class="text-2xl font-extrabold text-indigo-600 tracking-tight">Rexi Store</span>
-      </a>
-      <div class="hidden sm:flex items-center gap-6">
-        <a href="#products" class="hover:text-indigo-600">Produk</a>
-        <a href="#checkout" class="hover:text-indigo-600">Checkout</a>
-        <button id="cartBtn" class="relative rounded-full border px-3 py-1 hover:bg-gray-100">
-          <span>🛒</span>
-          <span id="cartCount" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
-        </button>
-      </div>
-      <button id="menuBtn" class="sm:hidden rounded-lg border px-3 py-1">☰</button>
+<body class="bg-gray-100 text-gray-900">
+  <header class="bg-blue-600 text-white p-4 text-center text-2xl font-bold">
+    Rexi Store
+  </header>
+
+  <main class="flex flex-col items-center mt-10">
+    <div class="bg-white shadow-md rounded-2xl p-6 w-80 text-center">
+      <img src="https://via.placeholder.com/250" alt="Produk" class="rounded-xl mx-auto mb-4">
+      <h2 class="text-xl font-semibold mb-2">Produk Spesial</h2>
+      <p class="text-gray-700 mb-4">Harga: <span class="font-bold text-green-600">Rp2.000</span></p>
+      
+      <button 
+        onclick="document.getElementById('payment').classList.remove('hidden')"
+        class="bg-blue-500 text-white px-4 py-2 rounded-xl hover:bg-blue-700">
+        Beli Sekarang
+      </button>
     </div>
-    <div id="mobileMenu" class="sm:hidden hidden border-t">
-      <div class="px-4 py-3 flex items-center gap-6">
-        <a href="#products" class="hover:text-indigo-600">Produk</a>
-        <a href="#checkout" class="hover:text-indigo-600">Checkout</a>
-        <button id="cartBtnMobile" class="relative rounded-full border px-3 py-1 hover:bg-gray-100">
-          <span>🛒</span>
-          <span id="cartCountMobile" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs px-2 py-0.5 rounded-full">0</span>
-        </button>
+
+    <!-- Payment Section -->
+    <div id="payment" class="hidden mt-6 bg-white shadow-lg rounded-2xl p-6 w-96">
+      <h3 class="text-lg font-semibold mb-2">Pilih Metode Pembayaran</h3>
+      
+      <div class="mb-4">
+        <p class="font-semibold">QRIS</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=RexiStorePembayaranQRIS" 
+             alt="QRIS" class="mx-auto my-2 rounded-xl">
       </div>
+      
+      <div class="mb-4">
+        <p class="font-semibold">DANA</p>
+        <p class="text-sm text-gray-600">Kirim ke: <span class="font-bold">08XXXXXXXXXX</span></p>
+      </div>
+
+      <button 
+        onclick="window.location.href='https://www.mediafire.com/file/tt5c4g6at4nlwq4/APK_AUTO_SV.apk/file'"
+        class="bg-green-500 text-white px-4 py-2 rounded-xl hover:bg-green-700">
+        Konfirmasi & Download
+      </button>
     </div>
-  </nav>
+  </main>
 
-  <!-- Hero -->
-  <section class="min-h-[85vh] flex flex-col justify-center items-center text-center bg-gradient-to-r from-indigo-500 to-purple-600 text-white">
-    <h2 class="text-4xl sm:text-5xl font-extrabold mb-4">Selamat Datang di Rexi Store</h2>
-    <p class="text-base sm:text-lg mb-6">Belanja berbagai produk dengan mudah & cepat.</p>
-    <a href="#products" class="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-lg shadow hover:bg-gray-200">Belanja Sekarang</a>
-  </section>
-
-  <!-- Products -->
-  <section id="products" class="max-w-7xl mx-auto py-16 px-4">
-    <h3 class="text-3xl font-bold text-center mb-10">Produk Kami</h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-      <!-- Cards -->
-      <div class="bg-white p-4 rounded-2xl shadow hover:shadow-lg flex flex-col" data-product='{"id":"p1","name":"Headphone Wireless","price":299000,"img":"https://images.unsplash.com/photo-1518441982124-866206ca4e47?q=80&w=600&auto=format&fit=crop"}'>
-        <img src="https://images.unsplash.com/photo-1518441982124-866206ca4e47?q=80&w=600&auto=format&fit=crop" alt="Headphone" class="rounded-lg mb-4 aspect-video object-cover">
-        <h4 class="text-lg font-semibold">Headphone Wireless</h4>
-        <p class="text-gray-600 mb-3">Rp <span class="price">299000</span></p>
-        <button class="mt-auto addToCart px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Tambah ke Keranjang</button>
-      </div>
-
-      <div class="bg-white p-4 rounded-2xl shadow hover:shadow-lg flex flex-col" data-product='{"id":"p2","name":"Smartwatch","price":499000,"img":"https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=600&auto=format&fit=crop"}'>
-        <img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=600&auto=format&fit=crop" alt="Smartwatch" class="rounded-lg mb-4 aspect-video object-cover">
-        <h4 class="text-lg font-semibold">Smartwatch</h4>
-        <p class="text-gray-600 mb-3">Rp <span class="price">499000</span></p>
-        <button class="mt-auto addToCart px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Tambah ke Keranjang</button>
-      </div>
-
-      <div class="bg-white p-4 rounded-2xl shadow hover:shadow-lg flex flex-col" data-product='{"id":"p3","name":"Kabel USB-C 1m","price":59000,"img":"https://images.unsplash.com/photo-1585079542156-2755d9c8aff7?q=80&w=600&auto=format&fit=crop"}'>
-        <img src="https://images.unsplash.com/photo-1585079542156-2755d9c8aff7?q=80&w=600&auto=format&fit=crop" alt="Kabel USB-C" class="rounded-lg mb-4 aspect-video object-cover">
-        <h4 class="text-lg font-semibold">Kabel USB-C 1m</h4>
-        <p class="text-gray-600 mb-3">Rp <span class="price">59000</span></p>
-        <button class="mt-auto addToCart px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Tambah ke Keranjang</button>
-      </div>
-
-      <div class="bg-white p-4 rounded-2xl shadow hover:shadow-lg flex flex-col" data-product='{"id":"p4","name":"Charger 20W","price":129000,"img":"https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=600&auto=format&fit=crop"}'>
-        <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=600&auto=format&fit=crop" alt="Charger 20W" class="rounded-lg mb-4 aspect-video object-cover">
-        <h4 class="text-lg font-semibold">Charger 20W</h4>
-        <p class="text-gray-600 mb-3">Rp <span class="price">129000</span></p>
-        <button class="mt-auto addToCart px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Tambah ke Keranjang</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Cart Drawer -->
-  <div id="cartDrawer" class="fixed inset-0 z-30 hidden">
-    <div class="absolute inset-0 bg-black/40" id="drawerBackdrop"></div>
-    <aside class="absolute right-0 top-0 h-full w-full sm:w-[420px] bg-white shadow-2xl p-4 flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b">
-        <h4 class="text-xl font-semibold">Keranjang</h4>
-        <button id="closeDrawer" class="text-2xl leading-none">×</button>
-      </div>
-      <div id="cartItems" class="flex-1 divide-y overflow-auto"></div>
-      <div class="pt-4 border-t space-y-3">
-        <div class="flex justify-between font-semibold">
-          <span>Total</span>
-          <span id="cartTotal">Rp 0</span>
-        </div>
-        <a href="#checkout" id="toCheckout" class="block text-center w-full px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">Lanjut ke Checkout</a>
-      </div>
-    </aside>
-  </div>
-
-  <!-- Checkout -->
-  <section id="checkout" class="max-w-5xl mx-auto py-16 px-4">
-    <h3 class="text-3xl font-bold text-center mb-8">Checkout</h3>
-    <div class="grid md:grid-cols-2 gap-8">
-      <!-- Form -->
-      <form id="checkoutForm" class="bg-white p-6 rounded-2xl shadow space-y-4">
-        <div>
-          <label class="block text-sm mb-1">Nama Lengkap</label>
-          <input required name="name" class="w-full border rounded-lg px-3 py-2" placeholder="Nama kamu"/>
-        </div>
-        <div>
-          <label class="block text-sm mb-1">No. WhatsApp</label>
-          <input required name="phone" class="w-full border rounded-lg px-3 py-2" placeholder="08xxxx"/>
-        </div>
-        <div>
-          <label class="block text-sm mb-1">Alamat</label>
-          <textarea required name="address" class="w-full border rounded-lg px-3 py-2" rows="3" placeholder="Jalan, Kota, Kode Pos"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm mb-1">Pengiriman</label>
-            <select name="shipping" class="w-full border rounded-lg px-3 py-2">
-              <option value="Regular">Regular</option>
-              <option value="Express">Express</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm mb-1">Metode Pembayaran</label>
-            <select name="payment" class="w-full border rounded-lg px-3 py-2">
-              <option value="Transfer Bank">Transfer Bank</option>
-              <option value="E-Wallet (Dana/OVO/Gopay)">E-Wallet (Dana/OVO/Gopay)</option>
-              <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
-            </select>
-          </div>
-        </div>
-        <button class="w-full px-4 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700">Buat Pesanan</button>
-        <p class="text-xs text-gray-500">*Ini contoh demo. Tidak ada pembayaran nyata.</p>
-      </form>
-
-      <!-- Ringkasan -->
-      <div class="bg-white p-6 rounded-2xl shadow">
-        <h4 class="text-xl font-semibold mb-4">Ringkasan Pesanan</h4>
-        <div id="summaryItems" class="divide-y mb-4"></div>
-        <div class="flex justify-between font-semibold">
-          <span>Total</span>
-          <span id="summaryTotal">Rp 0</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="py-10 text-center text-sm text-gray-500">
-    © <span id="year"></span> Rexi Store — Demo.
+  <footer class="text-center text-gray-600 mt-10 p-4">
+    &copy; 2025 Rexi Store
   </footer>
-
-  <script src="./app.js"></script>
 </body>
 </html>
